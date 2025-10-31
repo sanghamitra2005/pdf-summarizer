@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "AI PDF Summarizer",
+  "version": "1.0",
+  "description": "Summarize any PDF using OpenAI with one click.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI PDF Summarizer"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*/*.pdf", "file://*/*.pdf"],
+      "js": ["content.js"]
+    }
+  ]
+}
+
